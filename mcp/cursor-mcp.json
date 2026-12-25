@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "biomee-b2b-data": {
+      "url": "https://mcp.apify.com/?actors=biomee/b2b-domain-lead-enricher,biomee/ats-expansion-jobs-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}

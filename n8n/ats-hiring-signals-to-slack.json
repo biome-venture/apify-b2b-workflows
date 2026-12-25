@@ -1,0 +1,105 @@
+{
+  "name": "ATS Hiring Signals Monitor (Greenhouse/Lever/Ashby/SmartRecruiters -> Slack/CRM)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+        }
+      },
+      "id": "weekly-schedule",
+      "name": "Weekly Hiring Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/biomee~ats-expansion-jobs-api/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\n    { \"ats\": \"greenhouse\", \"slugOrUrl\": \"figma\" },\n    { \"ats\": \"ashby\", \"slugOrUrl\": \"linear\" },\n    { \"ats\": \"lever\", \"slugOrUrl\": \"rigetti\" },\n    { \"ats\": \"smartrecruiters\", \"slugOrUrl\": \"BoschGroup\" }\n  ],\n  \"keywords\": [\"RevOps\", \"AI\", \"TypeScript\", \"Snowflake\"],\n  \"maxJobsPerCompany\": 20,\n  \"includeDescriptionText\": false\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "apify-ats-jobs",
+      "name": "Fetch ATS Job Postings (Pure HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-ok",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-active-jobs",
+      "name": "Only Active Jobs",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "j1", "name": "companySlug", "value": "={{ $json.companySlug }}", "type": "string" },
+            { "id": "j2", "name": "ats", "value": "={{ $json.ats }}", "type": "string" },
+            { "id": "j3", "name": "title", "value": "={{ $json.title }}", "type": "string" },
+            { "id": "j4", "name": "department", "value": "={{ $json.department }}", "type": "string" },
+            { "id": "j5", "name": "location", "value": "={{ $json.location }}", "type": "string" },
+            { "id": "j6", "name": "isRemote", "value": "={{ $json.isRemote }}", "type": "boolean" },
+            { "id": "j7", "name": "techSignals", "value": "={{ ($json.detectedTechSignals || []).join(', ') }}", "type": "string" },
+            { "id": "j8", "name": "jobUrl", "value": "={{ $json.jobUrl }}", "type": "string" }
+          ]
+        }
+      },
+      "id": "format-job-alert",
+      "name": "Format Signal Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [960, 240]
+    }
+  ],
+  "connections": {
+    "Weekly Hiring Check": {
+      "main": [[{ "node": "Fetch ATS Job Postings (Pure HTTP)", "type": "main", "index": 0 }]]
+    },
+    "Fetch ATS Job Postings (Pure HTTP)": {
+      "main": [[{ "node": "Only Active Jobs", "type": "main", "index": 0 }]]
+    },
+    "Only Active Jobs": {
+      "main": [[{ "node": "Format Signal Payload", "type": "main", "index": 0 }], []]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
