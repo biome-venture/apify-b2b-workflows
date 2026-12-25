@@ -1,8 +1,14 @@
 # Make (Integromat) Scenario Blueprints
 
+Both scenarios run via pure HTTP (1–3s per target, `$0` on 404 or dead domains).
+
 ## Scenario 1: B2B Domain & Email Enrichment
+- **Actor:** [`biomee/b2b-domain-lead-enricher`](https://apify.com/biomee/b2b-domain-lead-enricher?utm_source=make&utm_medium=blueprint&utm_campaign=b2b_enricher)
+- **Pricing:** `$0.003` per enriched domain + `$0.001` per MX-verified email (`$0` on 404/parked domains).
+
+### Steps
 1. **Trigger:** Google Sheets (*Watch Rows*), Airtable, or Webhook delivering `domain`.
-2. **Module 1 — Apify (`Run an Actor`):**
+2. **Module 1 — Apify (`Run an Actor`)** *(or HTTP `Make a request` to `run-sync-get-dataset-items`)*:
    - Actor: `biomee/b2b-domain-lead-enricher`
    - Wait for finish: `Yes`
    - Input JSON:
@@ -25,6 +31,10 @@
 ---
 
 ## Scenario 2: Weekly ATS Hiring Signal Alert
+- **Actor:** [`biomee/ats-expansion-jobs-api`](https://apify.com/biomee/ats-expansion-jobs-api?utm_source=make&utm_medium=blueprint&utm_campaign=ats_jobs)
+- **Pricing:** `$0.003` per job extracted (`$0` on 404/zero-match boards).
+
+### Steps
 1. **Trigger:** Schedule (*Every Monday 08:00*).
 2. **Module 1 — Apify (`Run an Actor`):**
    - Actor: `biomee/ats-expansion-jobs-api`

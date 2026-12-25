@@ -1,48 +1,53 @@
-# Pure-HTTP B2B Data Actors — Workflows, MCP Configs & SDK Examples
+# Pure-HTTP B2B Data Actors — MCP Server, n8n Workflows & Make Blueprints
 
-Production-ready integration templates, **Apify MCP Server** configs, **n8n** JSON workflows, **Make** scenario blueprints, and **Node.js / Python / cURL** examples for two pure-HTTP B2B Apify Actors:
+Zero-dependency **MCP server** (`npx`), **Apify MCP** configs, **n8n** JSON workflows, **Make** blueprints, and **Node.js / Python / cURL** examples for two pure-HTTP B2B Apify Actors:
 
 | Actor | Apify Store | What It Does | Pricing (PPE) |
 | :--- | :--- | :--- | :--- |
-| **`biomee/b2b-domain-lead-enricher`** | [Open on Apify](https://apify.com/biomee/b2b-domain-lead-enricher) | B2B lead enrichment, domain email finder, live DNS MX/SPF/DMARC verification, 40+ tech stack signatures, hiring & pricing signals (`$0` on 404/parked domains) | `$0.003` / enriched domain + `$0.001` / MX-verified email |
-| **`biomee/ats-expansion-jobs-api`** | [Open on Apify](https://apify.com/biomee/ats-expansion-jobs-api) | Career site & ATS jobs API across Greenhouse, Lever (US & EU), Ashby, and SmartRecruiters with 45+ tech stack signals (`$0` on 404/empty boards) | `$0.003` / job extracted |
+| **`biomee/b2b-domain-lead-enricher`** | [Open on Apify](https://apify.com/biomee/b2b-domain-lead-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows) | B2B lead enrichment, domain email finder, live DNS MX/SPF/DMARC verification, 40+ tech stack signatures, hiring & pricing signals (`$0` on 404/parked domains) | `$0.003` / enriched domain + `$0.001` / MX-verified email |
+| **`biomee/ats-expansion-jobs-api`** | [Open on Apify](https://apify.com/biomee/ats-expansion-jobs-api?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows) | Career site & ATS jobs API across Greenhouse, Lever (US & EU), Ashby, and SmartRecruiters with 45+ tech stack signals (`$0` on 404/empty boards) | `$0.003` / job extracted |
 
 ---
 
-## Why Pure HTTP?
+## Verified 50-Domain Benchmark (`b2b-domain-lead-enricher`)
 
-- **1–3s single-target latency:** No headless browser startup delay — fast enough for synchronous AI agent calls via `mcp.apify.com`.
-- **Flat, workflow-ready JSON:** Clean `camelCase` fields map directly into **n8n**, **Make**, **Clay**, **HubSpot**, and **Google Sheets**.
-- **Zero charge on dead or empty targets:** Unreachable domains, parked pages, 404 boards, and zero-match filters cost `$0`.
+Measured in a live Apify Cloud run (`1024 MB`, build `1.0.6`+) across 50 mixed domains (US SMBs, Brazilian companies, SaaS startups, parked/dead domains, and bot-protected sites):
+
+| Metric | Result |
+| :--- | :--- |
+| **Live sites enriched** | **40 / 40 (100%)** |
+| **Email coverage on live sites** | **33 / 40 (82.5%)** |
+| **Invalid / mockup emails returned** | **0 / 103 (0%)** |
+| **Dead or parked domains charged** | **0 ($0 billed)** |
+| **Single-domain latency** | **~1–3 seconds** (`copper.com` in `2,790 ms`, zero Playwright startup) |
 
 ---
 
-## Repository Structure
+## Quickstart 1: Local Stdio MCP Server (`npx`, Zero Dependencies)
 
-```text
-├── mcp/
-│   ├── claude-desktop-config.json   # Hosted Apify MCP Server config for Claude Desktop
-│   └── cursor-mcp.json              # Hosted Apify MCP Server config for Cursor / Windsurf
-├── n8n/
-│   ├── README.md
-│   ├── google-maps-to-domain-enricher-sheets.json
-│   └── ats-hiring-signals-to-slack.json
-├── make/
-│   └── make-scenarios.md            # Step-by-step Make.com scenario blueprints & filters
-├── examples/
-│   ├── curl-examples.sh
-│   ├── node-enrich-domain.mjs
-│   └── python-ats-jobs.py
-└── SHOWCASE_CHECKLIST.md            # Free directory listing & distribution checklist
+Works out of the box with **Claude Desktop, Cursor, Windsurf, and Claude Code** (`Node >= 18`):
+
+```json
+{
+  "mcpServers": {
+    "biomee-b2b-data": {
+      "command": "npx",
+      "args": ["-y", "github:biome-venture/apify-b2b-workflows"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
 ```
 
----
+### Tools Exposed
+- **`enrich_b2b_domain`** — Enrich one (`singleDomain`) or multiple (`domains`) company domains with emails, live DNS MX/SPF/DMARC, email provider, 40+ tech stack signatures, and hiring/pricing/`llms.txt` signals.
+- **`search_ats_jobs`** — Query open roles and tech stack signals across Greenhouse, Lever (US & EU), Ashby, and SmartRecruiters (`singleCompany` or `companies`).
 
-## Quickstart (30 Seconds)
+### Option B: Hosted Apify MCP Server (`mcp.apify.com`)
 
-### 1. Apify MCP Server (Claude / Cursor / n8n AI Agent)
-
-Copy [`mcp/claude-desktop-config.json`](mcp/claude-desktop-config.json), replace `YOUR_APIFY_TOKEN` with your Apify API token, and restart your client:
+Copy [`mcp/claude-desktop-config.json`](mcp/claude-desktop-config.json) (or [`mcp/cursor-mcp.json`](mcp/cursor-mcp.json)) and replace `YOUR_APIFY_TOKEN`:
 
 ```json
 {
@@ -61,7 +66,17 @@ Copy [`mcp/claude-desktop-config.json`](mcp/claude-desktop-config.json), replace
 }
 ```
 
-### 2. Direct Sync HTTP API (cURL)
+---
+
+## Quickstart 2: n8n & Make Workflows
+
+- **n8n (Recommended):** Import [`n8n/enrich-b2b-company-domains-email-mx-tech-stack.json`](n8n/enrich-b2b-company-domains-email-mx-tech-stack.json) or [`n8n/google-maps-to-domain-enricher-sheets.json`](n8n/google-maps-to-domain-enricher-sheets.json) — includes domain normalization, `maxTotalChargeUsd=0.25` budget cap, `hasValidMx` gate, and flat CRM mapping.
+- **n8n ATS Monitor:** Import [`n8n/ats-hiring-signals-to-slack.json`](n8n/ats-hiring-signals-to-slack.json).
+- **Make.com:** Follow [`make/make-scenarios.md`](make/make-scenarios.md).
+
+---
+
+## Quickstart 3: Direct Sync HTTP API (cURL)
 
 **Enrich a domain:**
 ```bash
@@ -75,6 +90,34 @@ curl -X POST "https://api.apify.com/v2/acts/biomee~b2b-domain-lead-enricher/run-
 curl -X POST "https://api.apify.com/v2/acts/biomee~ats-expansion-jobs-api/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"singleCompany":"https://jobs.ashbyhq.com/linear","keywords":["TypeScript","AI"],"maxJobsPerCompany":10}'
+```
+
+---
+
+## Repository Structure
+
+```text
+├── package.json                     # npx bin entrypoint + MCP package metadata
+├── server.json                      # Official MCP Registry schema
+├── glama.json                       # Glama MCP maintainer verification
+├── smithery.yaml                    # Smithery stdio MCP config
+├── mcp-server/
+│   └── index.mjs                    # Zero-dependency Node.js stdio MCP server
+├── mcp/
+│   ├── claude-desktop-config.json   # Hosted Apify MCP config for Claude Desktop
+│   └── cursor-mcp.json              # Hosted Apify MCP config for Cursor / Windsurf
+├── n8n/
+│   ├── README.md
+│   ├── enrich-b2b-company-domains-email-mx-tech-stack.json
+│   ├── google-maps-to-domain-enricher-sheets.json
+│   └── ats-hiring-signals-to-slack.json
+├── make/
+│   └── make-scenarios.md            # Step-by-step Make.com blueprints & filters
+├── examples/
+│   ├── curl-examples.sh
+│   ├── node-enrich-domain.mjs
+│   └── python-ats-jobs.py
+└── SHOWCASE_CHECKLIST.md            # Free directory listing & distribution checklist
 ```
 
 ---

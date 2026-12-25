@@ -29,6 +29,10 @@
             {
               "name": "token",
               "value": "={{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.25"
             }
           ]
         },
@@ -102,6 +106,19 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [1180, 240]
+    },
+    {
+      "parameters": {
+        "content": "## Quick Setup\n1. Set `APIFY_TOKEN` in n8n env vars (from `https://console.apify.com/settings/integrations`).\n2. Actor: [biomee/b2b-domain-lead-enricher](https://apify.com/biomee/b2b-domain-lead-enricher?utm_source=n8n&utm_medium=template&utm_campaign=b2b_workflows_repo)\n3. Dead/404/parked domains cost `$0`; `maxTotalChargeUsd=0.25` budget cap is pre-set.",
+        "height": 220,
+        "width": 520,
+        "color": 4
+      },
+      "id": "setup-note",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 40]
     }
   ],
   "connections": {

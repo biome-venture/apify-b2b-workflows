@@ -1,0 +1,21 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Your Apify personal API token (https://console.apify.com/settings/integrations).
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['mcp-server/index.mjs'],
+      env: {
+        APIFY_TOKEN: config.apifyToken
+      }
+    })
+exampleConfig:
+  apifyToken: "apify_api_EXAMPLE"
