@@ -72,7 +72,14 @@ Copy [`mcp/claude-desktop-config.json`](mcp/claude-desktop-config.json) (or [`mc
 
 - **n8n (Recommended):** Import [`n8n/enrich-b2b-company-domains-email-mx-tech-stack.json`](n8n/enrich-b2b-company-domains-email-mx-tech-stack.json) or [`n8n/google-maps-to-domain-enricher-sheets.json`](n8n/google-maps-to-domain-enricher-sheets.json) — includes domain normalization, `maxTotalChargeUsd=0.25` budget cap, `hasValidMx` gate, and flat CRM mapping.
 - **n8n ATS Monitor:** Import [`n8n/ats-hiring-signals-to-slack.json`](n8n/ats-hiring-signals-to-slack.json).
-- **Make.com:** Follow [`make/make-scenarios.md`](make/make-scenarios.md).
+- **Make.com:** Import [`make/enrich-b2b-domains-make-blueprint.json`](make/enrich-b2b-domains-make-blueprint.json) directly (**More -> Import Blueprint**) or follow [`make/make-scenarios.md`](make/make-scenarios.md).
+
+### Ready-to-Run Apify Presets (1-Click Examples)
+- [Website Contact & Email Scraper with MX Check](https://apify.com/biomee/b2b-domain-lead-enricher/examples/website-contact-email-scraper?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Bulk Domain Email MX, SPF & DMARC Verifier](https://apify.com/biomee/b2b-domain-lead-enricher/examples/domain-mx-spf-dmarc-verifier?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Company Tech Stack & SaaS Signal Scraper](https://apify.com/biomee/b2b-domain-lead-enricher/examples/company-tech-stack-detector?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [B2B Hiring, Pricing & llms.txt Signal Finder](https://apify.com/biomee/b2b-domain-lead-enricher/examples/b2b-hiring-pricing-signal-finder?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Single Domain B2B Lead Enricher (MCP & n8n)](https://apify.com/biomee/b2b-domain-lead-enricher/examples/single-domain-mcp-lead-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 
 ---
 

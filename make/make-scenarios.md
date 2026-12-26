@@ -2,6 +2,8 @@
 
 Both scenarios run via pure HTTP (1–3s per target, `$0` on 404 or dead domains).
 
+- **Importable Blueprint JSON:** [`enrich-b2b-domains-make-blueprint.json`](enrich-b2b-domains-make-blueprint.json) — download and click **More (...) -> Import Blueprint** in Make.com, then paste your Apify token in Module 2 (`Authorization: Bearer YOUR_APIFY_TOKEN`).
+
 ## Scenario 1: B2B Domain & Email Enrichment
 - **Actor:** [`biomee/b2b-domain-lead-enricher`](https://apify.com/biomee/b2b-domain-lead-enricher?utm_source=make&utm_medium=blueprint&utm_campaign=b2b_enricher)
 - **Pricing:** `$0.003` per enriched domain + `$0.001` per MX-verified email (`$0` on 404/parked domains).
