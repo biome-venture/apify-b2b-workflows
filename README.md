@@ -1,4 +1,6 @@
 # Pure-HTTP B2B Data Actors — MCP Server, n8n Workflows & Make Blueprints
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-biome-venture-apify-b2b-workflows-f583aefd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-biome-venture-apify-b2b-workflows-f583aefd)
+
 
 Zero-dependency **MCP server** (`npx`), **Apify MCP** configs, **n8n** JSON workflows, **Make** blueprints, and **Node.js / Python / cURL** examples for two pure-HTTP B2B Apify Actors:
 
