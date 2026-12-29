@@ -27,7 +27,10 @@ Measured in a live Apify Cloud run (`1024 MB`, build `1.0.6`+) across 50 mixed d
 
 ## Quickstart 1: Local Stdio MCP Server (`npx`, Zero Dependencies)
 
-Works out of the box with **Claude Desktop, Cursor, Windsurf, and Claude Code** (`Node >= 18`):
+Works out of the box with **Claude Desktop, Cursor, VS Code, Windsurf, and Claude Code** (`Node >= 18`):
+
+[![Install in Cursor](https://img.shields.io/badge/Cursor-1--Click_Install_MCP-000000?style=flat-square)](cursor://anysphere.cursor-deeplink/mcp/install?name=biomee-b2b-data&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1YjpiaW9tZS12ZW50dXJlL2FwaWZ5LWIyYi13b3JrZmxvd3MiXSwiZW52Ijp7IkFQSUZZX1RPS0VOIjoiWU9VUl9BUElGWV9UT0tFTiJ9fQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-1--Click_Install_MCP-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode:mcp/install?%7B%22name%22%3A%22biomee-b2b-data%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22github%3Abiome-venture%2Fapify-b2b-workflows%22%5D%7D)
 
 ```json
 {
@@ -66,6 +69,16 @@ Copy [`mcp/claude-desktop-config.json`](mcp/claude-desktop-config.json) (or [`mc
     }
   }
 }
+```
+
+---
+
+## Quickstart 1B: AI Coding Agent Skill (`npx skills`)
+
+Install the [`b2b-domain-lead-enrichment`](skills/b2b-domain-lead-enrichment/SKILL.md) skill for Claude Code, Cursor, Codex, and Antigravity:
+
+```bash
+npx skills add biome-venture/apify-b2b-workflows --skill b2b-domain-lead-enrichment
 ```
 
 ---
@@ -112,6 +125,9 @@ curl -X POST "https://api.apify.com/v2/acts/biomee~ats-expansion-jobs-api/run-sy
 ├── smithery.yaml                    # Smithery stdio MCP config
 ├── mcp-server/
 │   └── index.mjs                    # Zero-dependency Node.js stdio MCP server
+├── skills/
+│   └── b2b-domain-lead-enrichment/
+│       └── SKILL.md                 # Agent Skill (npx skills add)
 ├── mcp/
 │   ├── claude-desktop-config.json   # Hosted Apify MCP config for Claude Desktop
 │   └── cursor-mcp.json              # Hosted Apify MCP config for Cursor / Windsurf
