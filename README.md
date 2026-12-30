@@ -4,6 +4,8 @@
 
 Zero-dependency **MCP server** (`npx`), **Apify MCP** configs, **n8n** JSON workflows, **Make** blueprints, and **Node.js / Python / cURL** examples for two pure-HTTP B2B Apify Actors:
 
+> **Free to test:** Apify gives every new account **$5/month in free usage credits** (~1,000+ enriched domains/month, no credit card required). Dead, 404, or parked domains cost **$0**.
+
 | Actor | Apify Store | What It Does | Pricing (PPE) |
 | :--- | :--- | :--- | :--- |
 | **`biomee/b2b-domain-lead-enricher`** | [Open on Apify](https://apify.com/biomee/b2b-domain-lead-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows) | B2B lead enrichment, domain email finder, live DNS MX/SPF/DMARC verification, 40+ tech stack signatures, hiring & pricing signals (`$0` on 404/parked domains) | `$0.003` / enriched domain + `$0.001` / MX-verified email |
@@ -91,6 +93,9 @@ npx skills add biome-venture/apify-b2b-workflows --skill b2b-domain-lead-enrichm
 
 ### Ready-to-Run Apify Presets (1-Click Examples)
 - [Website Contact & Email Scraper with MX Check](https://apify.com/biomee/b2b-domain-lead-enricher/examples/website-contact-email-scraper?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Google Maps Website Email Enricher (Post-Scrape)](https://apify.com/biomee/b2b-domain-lead-enricher/examples/google-maps-website-email-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Clay HTTP Enrichment: Emails, MX & Tech Stack](https://apify.com/biomee/b2b-domain-lead-enricher/examples/clay-company-domain-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [n8n B2B Lead Enricher & MX Deliverability Gate](https://apify.com/biomee/b2b-domain-lead-enricher/examples/n8n-b2b-lead-enrichment-pipeline?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [Bulk Domain Email MX, SPF & DMARC Verifier](https://apify.com/biomee/b2b-domain-lead-enricher/examples/domain-mx-spf-dmarc-verifier?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [Company Tech Stack & SaaS Signal Scraper](https://apify.com/biomee/b2b-domain-lead-enricher/examples/company-tech-stack-detector?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [B2B Hiring, Pricing & llms.txt Signal Finder](https://apify.com/biomee/b2b-domain-lead-enricher/examples/b2b-hiring-pricing-signal-finder?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
