@@ -96,6 +96,8 @@ npx skills add biome-venture/apify-b2b-workflows --skill b2b-domain-lead-enrichm
 - [Google Maps Website Email Enricher (Post-Scrape)](https://apify.com/biomee/b2b-domain-lead-enricher/examples/google-maps-website-email-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [Clay HTTP Enrichment: Emails, MX & Tech Stack](https://apify.com/biomee/b2b-domain-lead-enricher/examples/clay-company-domain-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [n8n B2B Lead Enricher & MX Deliverability Gate](https://apify.com/biomee/b2b-domain-lead-enricher/examples/n8n-b2b-lead-enrichment-pipeline?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Make.com B2B Domain & Email Enricher](https://apify.com/biomee/b2b-domain-lead-enricher/examples/make-com-b2b-domain-enricher?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
+- [Cold Email MX, SPF & DMARC Checker](https://apify.com/biomee/b2b-domain-lead-enricher/examples/cold-email-domain-hygiene-checker?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [Bulk Domain Email MX, SPF & DMARC Verifier](https://apify.com/biomee/b2b-domain-lead-enricher/examples/domain-mx-spf-dmarc-verifier?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [Company Tech Stack & SaaS Signal Scraper](https://apify.com/biomee/b2b-domain-lead-enricher/examples/company-tech-stack-detector?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
 - [B2B Hiring, Pricing & llms.txt Signal Finder](https://apify.com/biomee/b2b-domain-lead-enricher/examples/b2b-hiring-pricing-signal-finder?utm_source=github&utm_medium=readme&utm_campaign=b2b_workflows)
